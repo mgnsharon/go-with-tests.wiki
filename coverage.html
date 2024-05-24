@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>arraysslices: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/mgnsharon/go-with-tests/arraysslices/arraysslices.go (100.0%)</option>
+				
+				<option value="file1">github.com/mgnsharon/go-with-tests/concurrency/concurrency.go (100.0%)</option>
+				
+				<option value="file2">github.com/mgnsharon/go-with-tests/countdown/main.go (0.0%)</option>
+				
+				<option value="file3">github.com/mgnsharon/go-with-tests/counter/counter.go (100.0%)</option>
+				
+				<option value="file4">github.com/mgnsharon/go-with-tests/di/di.go (100.0%)</option>
+				
+				<option value="file5">github.com/mgnsharon/go-with-tests/hello/hello.go (100.0%)</option>
+				
+				<option value="file6">github.com/mgnsharon/go-with-tests/integers/integers.go (100.0%)</option>
+				
+				<option value="file7">github.com/mgnsharon/go-with-tests/iteration/iteration.go (100.0%)</option>
+				
+				<option value="file8">github.com/mgnsharon/go-with-tests/main.go (0.0%)</option>
+				
+				<option value="file9">github.com/mgnsharon/go-with-tests/maps/maps.go (83.3%)</option>
+				
+				<option value="file10">github.com/mgnsharon/go-with-tests/mocking/mocking.go (100.0%)</option>
+				
+				<option value="file11">github.com/mgnsharon/go-with-tests/pointers/pointers.go (85.7%)</option>
+				
+				<option value="file12">github.com/mgnsharon/go-with-tests/racer/racer.go (90.0%)</option>
+				
+				<option value="file13">github.com/mgnsharon/go-with-tests/roman/roman.go (100.0%)</option>
+				
+				<option value="file14">github.com/mgnsharon/go-with-tests/server/server.go (100.0%)</option>
+				
+				<option value="file15">github.com/mgnsharon/go-with-tests/structs/structs.go (100.0%)</option>
+				
+				<option value="file16">github.com/mgnsharon/go-with-tests/walk/walk.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package arraysslices
+
+// Sum calculates the sum of a slice of integers
+func Sum(nums []int) (sum int) <span class="cov8" title="1">{
+
+        for _, v := range nums </span><span class="cov8" title="1">{
+                sum += v
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+// SumAll calculates the sums of multiple slices of integers
+func SumAll(nums [][]int) (totals []int) <span class="cov8" title="1">{
+        for _, items := range nums </span><span class="cov8" title="1">{
+                totals = append(totals, Sum(items))
+        }</span>
+        <span class="cov8" title="1">return totals</span>
+}
+
+// SumVariadic calculates the sums of multiple slices of integers passed as variadic parameters
+func SumVariadic(nums ...[]int) []int <span class="cov8" title="1">{
+        totals := make([]int, len(nums))
+        for i, v := range nums </span><span class="cov8" title="1">{
+                totals[i] = Sum(v)
+        }</span>
+        <span class="cov8" title="1">return totals</span>
+}
+
+// SumTails calculates the sum of all elements except the first one for multiple slices of integers
+func SumTails(nums ...[]int) []int <span class="cov8" title="1">{
+        totals := make([]int, len(nums))
+        for i, v := range nums </span><span class="cov8" title="1">{
+                if len(v) == 0 </span><span class="cov8" title="1">{
+                        totals[i] = 0
+                }</span> else<span class="cov8" title="1"> {
+                        totals[i] = Sum(v[1:])
+                }</span>
+        }
+        <span class="cov8" title="1">return totals</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package concurrency
+
+type (
+        WebsiteChecker func(string) bool
+        result         struct {
+                string
+                bool
+        }
+)
+
+func CheckWebsites(wc WebsiteChecker, urls []string) map[string]bool <span class="cov8" title="1">{
+        results := make(map[string]bool)
+        resultChannel := make(chan result)
+
+        for _, url := range urls </span><span class="cov8" title="1">{
+                go func(u string) </span><span class="cov8" title="1">{
+                        resultChannel &lt;- result{u, wc(u)}
+                }</span>(url)
+        }
+
+        <span class="cov8" title="1">for i := 0; i &lt; len(urls); i++ </span><span class="cov8" title="1">{
+                r := &lt;-resultChannel
+                results[r.string] = r.bool
+        }</span>
+
+        <span class="cov8" title="1">return results</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package main
+
+import (
+        "os"
+        "time"
+
+        "github.com/mgnsharon/go-with-tests/mocking"
+)
+
+func main() <span class="cov0" title="0">{
+        sleeper := &amp;mocking.ConfigurableSleeper{Duration: 1 * time.Second, Sleeper: time.Sleep}
+        mocking.Countdown(os.Stdout, sleeper)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package counter
+
+import "sync"
+
+type Counter struct {
+        mu    sync.Mutex
+        value int
+}
+
+func (c *Counter) Value() int <span class="cov8" title="1">{
+        return c.value
+}</span>
+
+func (c *Counter) Inc() <span class="cov8" title="1">{
+        c.mu.Lock()
+        defer c.mu.Unlock()
+        c.value++
+}</span>
+
+func NewCounter() *Counter <span class="cov8" title="1">{
+        return &amp;Counter{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package di
+
+import (
+        "fmt"
+        "io"
+)
+
+func Greet(writer io.Writer, name string) <span class="cov8" title="1">{
+        fmt.Fprintf(writer, "Hello, %s", name)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package hello
+
+import "fmt"
+
+type Language string
+
+const (
+        englishHelloPrefix = "Hello,"
+        spanishHelloPrefix = "Hola,"
+        frenchHelloPrefix  = "Bonjour,"
+
+        English Language = "English"
+        Spanish Language = "Spanish"
+        French  Language = "French"
+)
+
+var greetings = map[Language]string{
+        English: englishHelloPrefix,
+        Spanish: spanishHelloPrefix,
+        French:  frenchHelloPrefix,
+}
+
+func Hello(n string, l Language) string <span class="cov8" title="1">{
+        if n == "" </span><span class="cov8" title="1">{
+                n = "World"
+        }</span>
+        <span class="cov8" title="1">if l == "" </span><span class="cov8" title="1">{
+                l = English
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf("%s %s", greetings[l], n)</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package integers
+
+// Add takes two integers and returns the sum of them.
+func Add(x, y int) (sum int) <span class="cov8" title="1">{
+        return x + y
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package iteration
+
+import "strings"
+
+// Repeat takes a string and repeats it n times.
+func Repeat(char string, times int) (repeated string) <span class="cov8" title="1">{
+        for i := 0; i &lt; times; i++ </span><span class="cov8" title="1">{
+                repeated += char
+        }</span>
+        <span class="cov8" title="1">return repeated</span>
+}
+
+// Repeat using std strings package instead of iteration.
+func RepeatWStrings(char string, times int) string <span class="cov8" title="1">{
+        return strings.Repeat(char, times)
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package main
+
+import (
+        "fmt"
+
+        "github.com/mgnsharon/go-with-tests/hello"
+)
+
+func main() <span class="cov0" title="0">{
+        fmt.Println("Learn Go with Tests")
+
+        // Separate the domain code from the side effects
+        // The message is the domain, the printing is the side effect
+        fmt.Println(hello.Hello("Megan", hello.English))
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package maps
+
+const (
+        ErrNotFound         = DictionaryErr("could not find the word you were looking for")
+        ErrWordExists       = DictionaryErr("cannot add word because it already exists")
+        ErrWordDoesNotExist = DictionaryErr("cannot update word because it does not exist")
+)
+
+type Dictionary map[string]string
+type DictionaryErr string
+
+func (e DictionaryErr) Error() string <span class="cov0" title="0">{
+        return string(e)
+}</span>
+
+func (d Dictionary) Search(key string) (string, error) <span class="cov8" title="1">{
+
+        v, ok := d[key]
+
+        if !ok </span><span class="cov8" title="1">{
+                return "", ErrNotFound
+        }</span>
+        <span class="cov8" title="1">return v, nil</span>
+}
+
+func (d Dictionary) Add(key, value string) error <span class="cov8" title="1">{
+        _, err := d.Search(key)
+        switch err </span>{
+        case ErrNotFound:<span class="cov8" title="1">
+                d[key] = value
+                return nil</span>
+        case nil:<span class="cov8" title="1">
+                return ErrWordExists</span>
+        default:<span class="cov0" title="0">
+                return err</span>
+
+        }
+}
+
+func (d Dictionary) Update(word, definition string) error <span class="cov8" title="1">{
+        _, err := d.Search(word)
+
+        switch err </span>{
+        case ErrNotFound:<span class="cov8" title="1">
+                return ErrWordDoesNotExist</span>
+        case nil:<span class="cov8" title="1">
+                d[word] = definition
+                return nil</span>
+        default:<span class="cov0" title="0">
+                return err</span>
+        }
+
+}
+
+func (d Dictionary) Delete(word string) <span class="cov8" title="1">{
+        delete(d, word)
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package mocking
+
+import (
+        "fmt"
+        "io"
+        "time"
+)
+
+const (
+        finalWord = "Go!"
+        start     = 3
+)
+
+type Sleeper interface {
+        Sleep()
+}
+
+type ConfigurableSleeper struct {
+        Duration time.Duration
+        Sleeper  func(time.Duration)
+}
+
+func (s *ConfigurableSleeper) Sleep() <span class="cov8" title="1">{
+        s.Sleeper(s.Duration)
+}</span>
+
+func Countdown(w io.Writer, s Sleeper) <span class="cov8" title="1">{
+        for i := start; i &gt; 0; i-- </span><span class="cov8" title="1">{
+                fmt.Fprintln(w, i)
+                s.Sleep()
+        }</span>
+
+        <span class="cov8" title="1">fmt.Fprint(w, finalWord)</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package pointers
+
+import (
+        "errors"
+        "fmt"
+)
+
+type Bitcoin int
+
+type Wallet struct {
+        balance Bitcoin
+}
+
+var ErrInsuffientBalance = errors.New("insufficient balance")
+
+func (w *Wallet) Deposit(amt Bitcoin) <span class="cov8" title="1">{
+        w.balance += amt
+}</span>
+
+func (w *Wallet) Withdraw(amt Bitcoin) error <span class="cov8" title="1">{
+        if amt &gt; w.balance </span><span class="cov8" title="1">{
+                return ErrInsuffientBalance
+        }</span>
+        <span class="cov8" title="1">w.balance -= amt
+        return nil</span>
+}
+
+func (w *Wallet) Balance() Bitcoin <span class="cov8" title="1">{
+        return w.balance
+}</span>
+
+func (b Bitcoin) String() string <span class="cov0" title="0">{
+        return fmt.Sprintf("%d BTC", b)
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package racer
+
+import (
+        "fmt"
+        "net/http"
+        "time"
+)
+
+var tenSecondTimeout = 10 * time.Second
+
+func Racer(a, b string) (winner string, err error) <span class="cov8" title="1">{
+        return ConfigurableRacer(a, b, tenSecondTimeout)
+}</span>
+
+func ConfigurableRacer(a, b string, timeout time.Duration) (winner string, err error) <span class="cov8" title="1">{
+        select </span>{
+        case &lt;-ping(a):<span class="cov0" title="0">
+                return a, nil</span>
+        case &lt;-ping(b):<span class="cov8" title="1">
+                return b, nil</span>
+        case &lt;-time.After(timeout):<span class="cov8" title="1">
+                return "", fmt.Errorf("timed out wainting for %s and %s", a, b)</span>
+        }
+}
+
+func ping(url string) chan struct{} <span class="cov8" title="1">{
+        ch := make(chan struct{})
+        go func() </span><span class="cov8" title="1">{
+                http.Get(url)
+                close(ch)
+        }</span>()
+        <span class="cov8" title="1">return ch</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package roman
+
+import "strings"
+
+type RomanNumeral struct {
+        Value  uint16
+        Symbol string
+}
+
+var allRomanNumerals = []RomanNumeral{
+        {1000, "M"},
+        {900, "CM"},
+        {500, "D"},
+        {400, "CD"},
+        {100, "C"},
+        {90, "XC"},
+        {50, "L"},
+        {40, "XL"},
+        {10, "X"},
+        {9, "IX"},
+        {5, "V"},
+        {4, "IV"},
+        {1, "I"},
+}
+
+func ConvertToRoman(arabic uint16) string <span class="cov8" title="1">{
+        var result strings.Builder
+        for _, numeral := range allRomanNumerals </span><span class="cov8" title="1">{
+                for arabic &gt;= numeral.Value </span><span class="cov8" title="1">{
+                        result.WriteString(numeral.Symbol)
+                        arabic -= numeral.Value
+                }</span>
+        }
+
+        <span class="cov8" title="1">return result.String()</span>
+}
+
+func ConvertToArabic(roman string) uint16 <span class="cov8" title="1">{
+        arabic := uint16(0)
+        for _, numeral := range allRomanNumerals </span><span class="cov8" title="1">{
+                for strings.HasPrefix(roman, numeral.Symbol) </span><span class="cov8" title="1">{
+                        arabic += numeral.Value
+                        roman = strings.TrimPrefix(roman, numeral.Symbol)
+                }</span>
+        }
+        <span class="cov8" title="1">return arabic</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package server
+
+import (
+        "context"
+        "fmt"
+        "net/http"
+)
+
+type Store interface {
+        Fetch(ctx context.Context) (string, error)
+}
+
+func Server(store Store) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                data, err := store.Fetch(r.Context())
+                if err != nil </span><span class="cov8" title="1">{
+                        return
+                }</span>
+                <span class="cov8" title="1">fmt.Fprint(w, data)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package structs
+
+import "math"
+
+type Rectangle struct {
+        Width  float64
+        Height float64
+}
+
+type Circle struct {
+        Radius float64
+}
+
+type Triangle struct {
+        Base   float64
+        Height float64
+}
+
+type Shape interface {
+        Area() float64
+}
+
+func (r *Rectangle) Perimeter() float64 <span class="cov8" title="1">{
+        return (r.Width + r.Height) * 2
+}</span>
+
+func (r *Rectangle) Area() float64 <span class="cov8" title="1">{
+        return r.Width * r.Height
+}</span>
+
+func (c *Circle) Area() float64 <span class="cov8" title="1">{
+        return math.Pi * c.Radius * c.Radius
+}</span>
+
+func (t *Triangle) Area() float64 <span class="cov8" title="1">{
+        return t.Base / 2 * t.Height
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package walk
+
+import (
+        "reflect"
+)
+
+func walk(x interface{}, fn func(input string)) <span class="cov8" title="1">{
+        val := getValue(x)
+
+        walkVal := func(value reflect.Value) </span><span class="cov8" title="1">{
+                walk(value.Interface(), fn)
+        }</span>
+
+        <span class="cov8" title="1">switch val.Kind() </span>{
+        case reflect.String:<span class="cov8" title="1">
+                fn(val.String())</span>
+        case reflect.Slice, reflect.Array:<span class="cov8" title="1">
+                for i := 0; i &lt; val.Len(); i++ </span><span class="cov8" title="1">{
+                        walkVal(val.Index(i))
+                }</span>
+        case reflect.Struct:<span class="cov8" title="1">
+                for i := 0; i &lt; val.NumField(); i++ </span><span class="cov8" title="1">{
+                        walkVal(val.Field(i))
+                }</span>
+        case reflect.Map:<span class="cov8" title="1">
+                for _, key := range val.MapKeys() </span><span class="cov8" title="1">{
+                        walk(val.MapIndex(key).Interface(), fn)
+                }</span>
+        case reflect.Chan:<span class="cov8" title="1">
+                for </span><span class="cov8" title="1">{
+                        if v, ok := val.Recv(); ok </span><span class="cov8" title="1">{
+                                walkVal(v)
+                        }</span> else<span class="cov8" title="1"> {
+                                break</span>
+                        }
+                }
+        case reflect.Func:<span class="cov8" title="1">
+                valFnResult := val.Call(nil)
+                for _, res := range valFnResult </span><span class="cov8" title="1">{
+                        walkVal(res)
+                }</span>
+        }
+}
+
+func getValue(x interface{}) reflect.Value <span class="cov8" title="1">{
+        val := reflect.ValueOf(x)
+
+        if val.Kind() == reflect.Pointer </span><span class="cov8" title="1">{
+                val = val.Elem()
+        }</span>
+        <span class="cov8" title="1">return val</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
