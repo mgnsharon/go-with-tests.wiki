@@ -57,37 +57,41 @@
 				
 				<option value="file0">github.com/mgnsharon/go-with-tests/arraysslices/arraysslices.go (100.0%)</option>
 				
-				<option value="file1">github.com/mgnsharon/go-with-tests/concurrency/concurrency.go (100.0%)</option>
+				<option value="file1">github.com/mgnsharon/go-with-tests/clockface/clockface.go (100.0%)</option>
 				
-				<option value="file2">github.com/mgnsharon/go-with-tests/countdown/main.go (0.0%)</option>
+				<option value="file2">github.com/mgnsharon/go-with-tests/concurrency/concurrency.go (100.0%)</option>
 				
-				<option value="file3">github.com/mgnsharon/go-with-tests/counter/counter.go (100.0%)</option>
+				<option value="file3">github.com/mgnsharon/go-with-tests/countdown/main.go (0.0%)</option>
 				
-				<option value="file4">github.com/mgnsharon/go-with-tests/di/di.go (100.0%)</option>
+				<option value="file4">github.com/mgnsharon/go-with-tests/counter/counter.go (100.0%)</option>
 				
-				<option value="file5">github.com/mgnsharon/go-with-tests/hello/hello.go (100.0%)</option>
+				<option value="file5">github.com/mgnsharon/go-with-tests/di/di.go (100.0%)</option>
 				
-				<option value="file6">github.com/mgnsharon/go-with-tests/integers/integers.go (100.0%)</option>
+				<option value="file6">github.com/mgnsharon/go-with-tests/hello/hello.go (100.0%)</option>
 				
-				<option value="file7">github.com/mgnsharon/go-with-tests/iteration/iteration.go (100.0%)</option>
+				<option value="file7">github.com/mgnsharon/go-with-tests/integers/integers.go (100.0%)</option>
 				
-				<option value="file8">github.com/mgnsharon/go-with-tests/main.go (0.0%)</option>
+				<option value="file8">github.com/mgnsharon/go-with-tests/iteration/iteration.go (100.0%)</option>
 				
-				<option value="file9">github.com/mgnsharon/go-with-tests/maps/maps.go (83.3%)</option>
+				<option value="file9">github.com/mgnsharon/go-with-tests/main.go (0.0%)</option>
 				
-				<option value="file10">github.com/mgnsharon/go-with-tests/mocking/mocking.go (100.0%)</option>
+				<option value="file10">github.com/mgnsharon/go-with-tests/maps/maps.go (83.3%)</option>
 				
-				<option value="file11">github.com/mgnsharon/go-with-tests/pointers/pointers.go (85.7%)</option>
+				<option value="file11">github.com/mgnsharon/go-with-tests/mocking/mocking.go (100.0%)</option>
 				
-				<option value="file12">github.com/mgnsharon/go-with-tests/racer/racer.go (90.0%)</option>
+				<option value="file12">github.com/mgnsharon/go-with-tests/pkggen/main.go (45.0%)</option>
 				
-				<option value="file13">github.com/mgnsharon/go-with-tests/roman/roman.go (100.0%)</option>
+				<option value="file13">github.com/mgnsharon/go-with-tests/pointers/pointers.go (85.7%)</option>
 				
-				<option value="file14">github.com/mgnsharon/go-with-tests/server/server.go (100.0%)</option>
+				<option value="file14">github.com/mgnsharon/go-with-tests/racer/racer.go (90.0%)</option>
 				
-				<option value="file15">github.com/mgnsharon/go-with-tests/structs/structs.go (100.0%)</option>
+				<option value="file15">github.com/mgnsharon/go-with-tests/roman/roman.go (100.0%)</option>
 				
-				<option value="file16">github.com/mgnsharon/go-with-tests/walk/walk.go (100.0%)</option>
+				<option value="file16">github.com/mgnsharon/go-with-tests/server/server.go (100.0%)</option>
+				
+				<option value="file17">github.com/mgnsharon/go-with-tests/structs/structs.go (100.0%)</option>
+				
+				<option value="file18">github.com/mgnsharon/go-with-tests/walk/walk.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -105,7 +109,6 @@
 
 // Sum calculates the sum of a slice of integers
 func Sum(nums []int) (sum int) <span class="cov8" title="1">{
-
         for _, v := range nums </span><span class="cov8" title="1">{
                 sum += v
         }</span>
@@ -143,7 +146,21 @@ func SumTails(nums ...[]int) []int <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package concurrency
+		<pre class="file" id="file1" style="display: none">package clockface
+
+import "time"
+
+type Point struct {
+        X float64
+        Y float64
+}
+
+func SecondHand(t time.Time) Point <span class="cov8" title="1">{
+        return Point{150, 60}
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package concurrency
 
 type (
         WebsiteChecker func(string) bool
@@ -172,7 +189,7 @@ func CheckWebsites(wc WebsiteChecker, urls []string) map[string]bool <span class
 }
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package main
+		<pre class="file" id="file3" style="display: none">package main
 
 import (
         "os"
@@ -187,7 +204,7 @@ func main() <span class="cov0" title="0">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package counter
+		<pre class="file" id="file4" style="display: none">package counter
 
 import "sync"
 
@@ -211,7 +228,7 @@ func NewCounter() *Counter <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package di
+		<pre class="file" id="file5" style="display: none">package di
 
 import (
         "fmt"
@@ -223,7 +240,7 @@ func Greet(writer io.Writer, name string) <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package hello
+		<pre class="file" id="file6" style="display: none">package hello
 
 import "fmt"
 
@@ -256,7 +273,7 @@ func Hello(n string, l Language) string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package integers
+		<pre class="file" id="file7" style="display: none">package integers
 
 // Add takes two integers and returns the sum of them.
 func Add(x, y int) (sum int) <span class="cov8" title="1">{
@@ -264,7 +281,7 @@ func Add(x, y int) (sum int) <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file7" style="display: none">package iteration
+		<pre class="file" id="file8" style="display: none">package iteration
 
 import "strings"
 
@@ -282,7 +299,7 @@ func RepeatWStrings(char string, times int) string <span class="cov8" title="1">
 }</span>
 </pre>
 		
-		<pre class="file" id="file8" style="display: none">package main
+		<pre class="file" id="file9" style="display: none">package main
 
 import (
         "fmt"
@@ -299,7 +316,7 @@ func main() <span class="cov0" title="0">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file9" style="display: none">package maps
+		<pre class="file" id="file10" style="display: none">package maps
 
 const (
         ErrNotFound         = DictionaryErr("could not find the word you were looking for")
@@ -358,7 +375,7 @@ func (d Dictionary) Delete(word string) <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file10" style="display: none">package mocking
+		<pre class="file" id="file11" style="display: none">package mocking
 
 import (
         "fmt"
@@ -394,7 +411,61 @@ func Countdown(w io.Writer, s Sleeper) <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file11" style="display: none">package pointers
+		<pre class="file" id="file12" style="display: none">package main
+
+import (
+        "fmt"
+        "os"
+        "path"
+
+        "golang.org/x/text/cases"
+        "golang.org/x/text/language"
+)
+
+func main() <span class="cov0" title="0">{
+        if len(os.Args) &lt; 2 </span><span class="cov0" title="0">{
+                fmt.Println("package name is required")
+                os.Exit(1)
+        }</span>
+        <span class="cov0" title="0">pkg := os.Args[1]
+
+        err := CreatePackage(pkg)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("unable to create package %s: %v", pkg, err)
+                os.Exit(1)
+        }</span>
+}
+
+// CreatePackage creates a new package in a project if it doesn't exist
+func CreatePackage(f string) error <span class="cov8" title="1">{
+        err := os.Mkdir(f, 0o755)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("unable to create %s: %q", f, err)
+        }</span>
+        <span class="cov8" title="1">c := fmt.Sprintf("package %s", f)
+        err = os.WriteFile(path.Join(f, fmt.Sprintf("%s.go", f)), []byte(c), 0o755)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("unable to create %s: %q", f, err)
+        }</span>
+        <span class="cov8" title="1">tfc := fmt.Sprintf(`package %s
+import(
+        "testing"
+)
+
+func Test%s(t *testing.T){
+        t.Run("%s", func(t *testing.T){
+
+        })
+}`, f, cases.Title(language.AmericanEnglish).String(f), f)
+        err = os.WriteFile(path.Join(f, fmt.Sprintf("%s_test.go", f)), []byte(tfc), 0o755)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("unable to create %s: %q", f, err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package pointers
 
 import (
         "errors"
@@ -430,7 +501,7 @@ func (b Bitcoin) String() string <span class="cov0" title="0">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file12" style="display: none">package racer
+		<pre class="file" id="file14" style="display: none">package racer
 
 import (
         "fmt"
@@ -465,7 +536,7 @@ func ping(url string) chan struct{} <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file13" style="display: none">package roman
+		<pre class="file" id="file15" style="display: none">package roman
 
 import "strings"
 
@@ -514,7 +585,7 @@ func ConvertToArabic(roman string) uint16 <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file14" style="display: none">package server
+		<pre class="file" id="file16" style="display: none">package server
 
 import (
         "context"
@@ -537,7 +608,7 @@ func Server(store Store) http.HandlerFunc <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">package structs
+		<pre class="file" id="file17" style="display: none">package structs
 
 import "math"
 
@@ -576,7 +647,7 @@ func (t *Triangle) Area() float64 <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file16" style="display: none">package walk
+		<pre class="file" id="file18" style="display: none">package walk
 
 import (
         "reflect"
