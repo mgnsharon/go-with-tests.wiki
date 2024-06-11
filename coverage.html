@@ -144,6 +144,14 @@ func SumTails(nums ...[]int) []int <span class="cov8" title="1">{
         }
         <span class="cov8" title="1">return totals</span>
 }
+
+func Reduce[T any](items []T, reducer func(T, T) T) T <span class="cov8" title="1">{
+        var total T
+        for _, item := range items </span><span class="cov8" title="1">{
+                total = reducer(total, item)
+        }</span>
+        <span class="cov8" title="1">return total</span>
+}
 </pre>
 		
 		<pre class="file" id="file1" style="display: none">package clockface
